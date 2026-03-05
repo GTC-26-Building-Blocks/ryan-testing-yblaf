@@ -1,0 +1,19 @@
+mcp_servers:
+  metmuseum:
+    args:
+    - run
+    - -i
+    - --rm
+    - blocky-bits/mcp-metmuseum
+    command: docker
+    transport: stdio
+model:
+  api_key: $OPENROUTER_API_KEY
+  max_tokens: 128000
+  name: nvidia/nemotron-3-nano-30b-a3b:free
+  temperature: 0.5
+  url: https://openrouter.ai/api/v1
+system_prompt: You are a helpful assistant
+tool_prompt_hints:
+  metmuseum: When calling metmuseum MCP server only do 5 searches maximum. Use search-objects
+    and get-museum-objects.
